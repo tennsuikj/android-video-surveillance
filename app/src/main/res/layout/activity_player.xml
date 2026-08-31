@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F4F7"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    >
+
+    <!-- 顶部视频预览区 375dp x 232dp -->
+    <FrameLayout
+        android:layout_width="375dp"
+        android:layout_height="232dp"
+        android:layout_gravity="center_horizontal"
+        android:background="#1A1A1A">
+
+        <!-- 视频画面 -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/main_video" />
+
+            <!-- 返回按钮 -->
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start"
+                android:background="@null"
+                android:src="@drawable/ic_back"
+                app:tint="@color/white"/>
+
+            <!-- 标题 -->
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="行政楼1层 C018"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+
+            <!-- 全屏按钮 -->
+            <ImageButton
+                android:id="@+id/btnFullscreen"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end"
+                android:background="@null"
+                android:src="@drawable/ic_fullscreen"
+                app:tint="@color/white" />
+    </FrameLayout>
+
+    <!-- 二级标签导航栏 375dp x 50dp -->
+    <LinearLayout
+        android:layout_width="375dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:background="#ffffff"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <Button
+            android:id="@+id/tabLive"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="实时"
+            android:textSize="14sp"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:textColor="@color/tab_text_color"
+            android:background="?attr/selectableItemBackground" />
+
+        <Button
+            android:id="@+id/tabRecord"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="录像"
+            android:textSize="14sp"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:textColor="@color/tab_text_color"
+            android:background="?attr/selectableItemBackground" />
+
+        <Button
+            android:id="@+id/tabMessage"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="消息"
+            android:textSize="14sp"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:textColor="@color/tab_text_color"
+            android:background="?attr/selectableItemBackground" />
+
+        <Button
+            android:id="@+id/tabScene"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="场景"
+            android:textSize="14sp"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:textColor="@color/tab_text_color"
+            android:background="?attr/selectableItemBackground" />
+    </LinearLayout>
+
+    <!-- 中部云台PTZ控制操作区（剩余空间） -->
+    <LinearLayout
+        android:layout_width="375dp"
+        android:layout_height="0dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_weight="1"
+        android:background="#E8EBF0"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="24dp">
+
+        <!-- 左侧按钮组 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnMute"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_ptz_button"
+                android:padding="10dp"
+                android:src="@drawable/ic_jingyin"
+                app:tint="@color/black"
+                />
+
+            <View android:layout_width="match_parent" android:layout_height="16dp" />
+
+            <ImageButton
+                android:id="@+id/btnZoomToggle"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_ptz_button"
+                android:padding="10dp"
+                android:src="@drawable/ic_fullscreen"
+                app:tint="@color/black"
+                />
+        </LinearLayout>
+
+        <!-- 中间十字方向摇杆 -->
+
+        <!-- 右侧变焦按钮组 -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btnPtzControl"
+                android:layout_width="196dp"
+                android:layout_height="196dp"
+                android:background="@null"
+                android:scaleType="fitCenter"
+                android:translationX="21.5dp"
+                android:src="@mipmap/caozuo" />
+
+            <!-- 上 -->
+            <ImageButton
+                android:id="@+id/btnPtzUp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@null"
+                android:scaleType="fitCenter"
+                android:translationY="11dp"
+                android:src="@drawable/ic_shang"
+                app:tint="@color/black" />
+
+            <!-- 下 -->
+            <ImageButton
+                android:id="@+id/btnPtzDown"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:background="@null"
+                android:scaleType="fitCenter"
+                android:translationY="-11dp"
+                android:src="@drawable/ic_xia"
+                app:tint="@color/black" />
+
+            <!-- 左 -->
+            <ImageButton
+                android:id="@+id/btnPtzLeft"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center_vertical|left"
+                android:background="@null"
+                android:scaleType="fitCenter"
+                android:translationX="32.5dp"
+                android:src="@drawable/ic_zuo"
+                app:tint="@color/black" />
+
+            <!-- 右 -->
+            <ImageButton
+                android:id="@+id/btnPtzRight"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center_vertical|right"
+                android:background="@null"
+                android:scaleType="fitCenter"
+                android:translationX="-33dp"
+                android:src="@drawable/ic_you"
+                app:tint="@color/black" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnZoomIn"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_ptz_button"
+                android:padding="10dp"
+                android:src="@drawable/ic_add" />
+
+            <View android:layout_width="match_parent" android:layout_height="16dp" />
+
+            <ImageButton
+                android:id="@+id/btnZoomOut"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_ptz_button"
+                android:padding="10dp"
+                android:src="@drawable/ic_remove" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 底部全局功能工具栏 375dp x 80dp -->
+    <LinearLayout
+        android:layout_width="375dp"
+        android:layout_height="66dp"
+        android:layout_gravity="center_horizontal"
+        android:background="#ffffff"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:clipChildren="false">
+
+        <!-- 截图 -->
+        <LinearLayout
+            android:id="@+id/btnScreenshot"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:background="@null"
+                android:src="@drawable/ic_jietu" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="截图"
+                android:textColor="#333333"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- 录制 -->
+        <LinearLayout
+            android:id="@+id/btnRecord"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:layout_width="32dp"
+                android:layout_height="20dp"
+                android:background="@null"
+                android:src="@drawable/ic_luzhi" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="录制"
+                android:textColor="#333333"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- 对讲（高亮） -->
+        <LinearLayout
+            android:id="@+id/btnTalk"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_ptz_button"
+                android:backgroundTint="#6474cb">
+
+                <ImageButton
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:background="@null"
+                    android:src="@drawable/ic_duijiang"
+                    app:tint="@color/white"
+                    />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="对讲"
+                android:textColor="#000000"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- 清晰度 -->
+        <LinearLayout
+            android:id="@+id/btnQuality"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:layout_width="32dp"
+                android:layout_height="22dp"
+                android:background="@null"
+                android:src="@drawable/ic_qingxidu" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="清晰度"
+                android:textColor="#333333"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- 预置点 -->
+        <LinearLayout
+            android:id="@+id/btnPreset"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:layout_width="32dp"
+                android:layout_height="22dp"
+                android:background="@null"
+                android:src="@drawable/ic_yuzhidian" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="预置点"
+                android:textColor="#333333"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
